@@ -1,14 +1,19 @@
-class Base:
+class Computer:
     def __init__(self):
-        self.a="GeeksforGeeks"
-        self._c="GeeksforGeeks"
+        self.__maxPrice=900
     
-class Derived(Base):
-    def __init__(self):
+    def sell(self):
+        
+        print("Selling price{}" .format(self.__maxPrice))
 
-        Base.__init__(self)
-        print("Calling private member of the base class: ")
-        print(self.c)
-    
-obj1=Base()
-print(obj1.a)
+    def setMaxPrice(self, price):
+        self.__maxPrice=price
+
+c=Computer()
+c.sell()
+
+c.__maxPrice=1000
+c.sell()
+
+c.setMaxPrice(1000)
+c.sell()
